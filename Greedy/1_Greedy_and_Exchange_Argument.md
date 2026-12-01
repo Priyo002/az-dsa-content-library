@@ -26,6 +26,8 @@ Suppose we want to make an amount of `6` using the fewest coins, with unlimited 
 
 The local choice looked attractive, yet it prevented the best answer.
 
+![For amount 6 with coins 1, 3, and 4, largest-first uses three coins: 4 + 1 + 1. The optimal choice uses two: 3 + 3.](images/greedy-coin-counterexample.png)
+
 **Our goal is to derive a rule and prove that following it preserves an optimal solution.** Sorting and heaps may implement that rule efficiently, but the data structure is not the proof.
 
 ## 2. The Exchange Argument
@@ -136,6 +138,8 @@ $$
 
 Pairing smaller with smaller and larger with larger is at least as good for maximization. Crossing those pairings is at least as good for minimization.
 
+![Same-order and crossed pairings of two sorted pairs. Their dot-product difference is (a_j − a_i)(b_j − b_i), which is nonnegative.](images/dot-product-pair-exchange.png)
+
 Notice that we used the signs of the **differences**, not the signs of the original values. The proof remains valid when the arrays contain negative numbers.
 
 ### From One Pair to the Entire Array
@@ -199,6 +203,8 @@ $$
 $$
 
 We do not need separate logic for negative values. The same sorting rule handles all signs.
+
+![Pairing A = [-2, 1, 3] with B = [-1, 2, 4] gives the maximum 16; pairing it with B = [4, 2, -1] gives the minimum −9.](images/dot-product-negative-values.png)
 
 ## 6. C++ Implementation: Dot Products
 
@@ -339,6 +345,8 @@ $$
 
 The better order is `2 -> 1`. A negative optimal score is valid because solving every problem is mandatory.
 
+![Proportional timelines for the two problem orders. Order 1 then 2 finishes at times 5 and 8 for score −200; order 2 then 1 finishes at times 3 and 8 for score −10.](images/contest-order-timelines.png)
+
 ## 8. Remove the Part That Does Not Depend on the Order
 
 Rewrite the objective:
@@ -407,6 +415,8 @@ Problem 2 belongs first.
 Problems before the pair are unchanged. Problems after the pair still start after exactly $T_i+T_j$ additional time, so their completion times are unchanged as well.
 
 Only the two displayed contributions need to be compared.
+
+![Swapping adjacent tasks i and j keeps the pair's start t and end t + T_i + T_j fixed. Earlier tasks and later completion times are unchanged; the score difference is D_i T_j − D_j T_i.](images/adjacent-task-exchange.png)
 
 If we swap two non-adjacent problems with different durations, the completion times of problems between them may change. Ignoring those contributions would make the proof incomplete.
 

@@ -55,6 +55,8 @@ The answer is **42**, achieved by people `1` and `3`.
 
 The highest-efficiency person is excluded because their lower speed reduces the multiplier for the entire team.
 
+![Team {1, 2} has efficiency sum 17 and minimum speed 2, scoring 34. Team {1, 3} has a smaller sum of 14 but minimum speed 3, scoring 42.](images/team-selection-score-tradeoff.png)
+
 ## 2. Why Simple Rankings Fail
 
 ### Pick the Largest Efficiencies?
@@ -165,6 +167,10 @@ We will consider teams where person `i` is the **last selected person in this so
 
 The current person's speed is then the team's minimum speed.
 
+![With k = 3 and current person D at speed 4, earlier people A, B, and C are eligible. Choose B and C with efficiencies 12 and 8, then include D with efficiency 6 for a score of 104. Later person E has speed 2 and cannot accompany D while keeping the minimum speed at 4.](images/team-selection-sorted-prefix.png)
+
+For example, in the diagram, fixing `D` makes the multiplier `4`. The best two earlier efficiencies are `12` and `8`, so this candidate scores $(12+8+6)\cdot4=104$.
+
 For each `i`, if enough earlier people exist, evaluate:
 
 $$
@@ -205,6 +211,10 @@ For each person:
 4. If the heap size exceeds `k - 1`, subtract and remove its smallest value.
 
 The update preserves the invariant: after one new value is added, removing the smallest from an oversized set leaves the largest `k - 1` values of the extended prefix.
+
+![For k = 3, evaluate the current person with efficiency 10 and speed 4 using earlier heap values 8 and 12, giving score 120. Then insert 10 and remove the smallest value, 8, leaving efficiencies 10 and 12 with sum 22 for later candidates.](images/team-selection-heap-cycle.png)
+
+The heap update prepares companions for the **next** person. In this example, the current candidate uses efficiencies `8`, `12`, and `10`; only after evaluation do we discard `8` from the companion heap.
 
 ### Why Evaluate Before Inserting?
 
@@ -451,6 +461,8 @@ $$
 $$
 
 That is the score of three people, which violates the required team size.
+
+![With k = 2 and all speeds equal to 1, one earlier efficiency 10 plus current efficiency 9 gives a valid score of 19. Keeping two earlier efficiencies 10 and 9 and adding current efficiency 8 incorrectly selects three people and reports 27.](images/team-selection-cardinality.png)
 
 The implementation in this session consistently uses **`k - 1` earlier members plus the current person**.
 

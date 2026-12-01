@@ -83,6 +83,8 @@ $$
 F(p+\delta)-F(p)=(L-R)\delta.
 $$
 
+![Moving the meeting point right within the gap between 1 and 3 increases one distance by delta and decreases two distances by delta, so the total cost decreases by delta.](images/median-moving-right.png)
+
 This gives three possibilities:
 
 | Balance | Effect of moving right |
@@ -157,6 +159,8 @@ p = 7: 6 + 4 + 0 + 2 = 12
 
 If integer output is required, any integer in this interval works. We can simply choose one of the two middle coordinates; averaging them is unnecessary.
 
+![For [1, 3, 7], the unique median 3 gives total distance 6. For [1, 3, 7, 9], every meeting point in the closed interval [3, 7] gives total distance 12.](images/median-odd-even.png)
+
 ## 5. Another Proof: Pair the Extremes
 
 For any two locations `a <= b`:
@@ -179,6 +183,8 @@ Each pair has the smallest possible contribution whenever `p` lies between its e
 - For odd `n`, one middle coordinate remains unpaired. Choosing it minimizes every pair and makes the unpaired contribution zero.
 
 This proves the same median rule directly, without reasoning about movement.
+
+![Pairing 1 with 9 gives a distance lower bound of 8, and pairing 3 with 7 gives a lower bound of 4. Both bounds are attained throughout their shared interval [3, 7], for a minimum total of 12.](images/median-pair-extremes.png)
 
 > **Interview Insight:** The movement proof explains how to discover the answer. The paired-extremes proof gives a short way to justify it once discovered.
 
@@ -345,6 +351,8 @@ Conceptual expanded list: [1, 3, 7, 7, 7]
 
 The median is `7`, which gives the weighted answer.
 
+![Coordinates [1, 3, 7] with weights [1, 1, 3] conceptually expand to [1, 3, 7, 7, 7]. The middle entry is 7; its weighted cost is 10, compared with 14 at the ordinary median 3.](images/weighted-median-repeated-points.png)
+
 This interpretation is useful for understanding the rule, but we should **not build the expanded list**. Its length is `W`, which may be much larger than `n`.
 
 Instead, prefix sums let us locate the middle position without expansion.
@@ -388,6 +396,8 @@ Here `W = 9`, so the target rank is `5`.
 | 5 | 6 | Yes |
 
 The weighted median is `5`.
+
+![Weights [3, 1, 2, 3] at coordinates [1, 3, 5, 9] produce prefix sums [3, 4, 6, 9]. Total weight 9 gives target rank 5, which belongs to coordinate 5, the first coordinate whose prefix reaches that rank.](images/weighted-median-prefix-rank.png)
 
 Its cost is:
 
