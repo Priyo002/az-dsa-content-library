@@ -21,23 +21,25 @@ City 1 --D₁-- City 2 --D₂-- City 3 -- ... --Dₙ₋₁-- City N
 - The distance from city `i` to city `i + 1` is $D_i$ kilometres.
 - City `i` has a petrol pump selling fuel at $P_i$ units of money per litre.
 - The car consumes **one litre per kilometre**.
-- Its tank can hold at most `C` litres at any time.
 
-Start at city `1` with an **empty tank** and travel forward along this route to city `N`. At each city, you may buy any nonnegative amount of fuel that fits in the tank. Each pump has unlimited supply. Fuel has no carrying cost, and unused fuel has no resale value.
+Start at city `1` with an **empty tank** and travel forward along this route to city `N`. At each city, you may buy any nonnegative amount of fuel that fits in the tank. Each pump has unlimited supply. Fuel has no carrying cost, and unused fuel has no resale value. All distances and prices are known before the journey begins.
 
-Find the **minimum total fuel cost** needed to reach city `N`. If the journey is impossible, return `-1`.
+Find the **minimum total fuel cost** needed to reach city `N` in each of these two versions:
 
-The source specifies $N\le10^5$ and a tank capacity `C`, but does not specify the initial fuel, the remaining numeric bounds, or an input/output format. For this lesson, the empty initial tank and forward travel are explicit conventions, and we use these working bounds:
+1. **Unlimited capacity:** the tank can hold any amount of fuel.
+2. **Limited capacity:** the tank can hold at most `C` litres at any time. Return `-1` if the journey is impossible.
+
+The source specifies $N\le10^5$ and both capacity versions, but leaves the initial fuel, remaining numeric bounds, and input/output format unspecified. For this lesson, we make the empty initial tank and forward travel explicit and use these working bounds:
 
 - $1\le N\le10^5$.
-- $1\le C\le10^9$.
+- $1\le C\le10^9$ in the limited-capacity version.
 - $1\le D_i,P_i\le10^6$; distances, prices, and capacity are integers.
 
 There are `N` prices and `N - 1` distances. The price at city `N` never affects the answer because no fuel is needed after arrival. With integer distances and capacity, the algorithm below buys integer amounts; allowing fractional litres would not improve its result.
 
 ### Two Closely Related Versions
 
-The supplied lecture image labels roads with distances and cities with per-litre prices. Its calculation charges each road at the **minimum price among the cities visited so far**.
+The supplied lecture image labels roads with distances and cities with per-litre prices. The highlighted third road focuses on which earlier pump can supply its fuel. Its calculation charges each road at the **minimum price among the cities visited so far**.
 
 That formula is correct when tank capacity does not restrict our purchases—for example, when:
 
@@ -45,7 +47,7 @@ $$
 C\ge\sum_{i=1}^{N-1}D_i.
 $$
 
-An arbitrary finite capacity can prevent us from carrying enough cheap fuel. We will first derive the image's prefix-minimum idea, then extend the reasoning to solve the capacity-limited statement.
+An arbitrary finite capacity can prevent us from carrying enough cheap fuel. We will first derive the image's prefix-minimum idea for Version 1, then extend the reasoning to solve Version 2.
 
 ## 2. Fix the Fuel Requirement Before Choosing Where to Buy
 
@@ -69,7 +71,7 @@ The useful question is therefore:
 
 > Which future fuel purchases should we move to the current city because its price is better?
 
-## 3. The Lecture Idea: Cheapest Price Seen So Far
+## 3. Version 1: Cheapest Price Seen So Far
 
 For now, assume the tank can hold enough fuel for the entire journey.
 
@@ -100,6 +102,8 @@ D_3\min(P_1,P_2,P_3).
 $$
 
 The minimum includes **the current city's price**. The fuel for road `3` may be bought at city `3` before departing.
+
+For example, if $P_1<P_2$ and $P_1<P_3$, we can carry fuel from city `1` for this road. If $P_3$ is smaller than both earlier prices, buy its fuel at city `3` instead. The road's distance fixes how many litres we need; the prefix minimum fixes the best price for those litres.
 
 ### Why Can We Achieve This Lower Bound?
 
@@ -155,11 +159,20 @@ City `5` has the lowest price, but that price cannot help us reach city `5`.
 
 This particular plan needs capacity only `7`, even though the route length is `14`. Having capacity at least the whole route length is a **sufficient** condition for the formula, not a necessary condition on every instance.
 
-### C++ Function for the Unrestricted Version
+### C++ Implementation: Unlimited Capacity
 
 Here, `price[i]` is the price at zero-indexed city `i`, and `distance[i]` is the road leaving it.
 
+**Input:** `N`, followed by `N` prices and then `N - 1` distances. For `N = 1`, no distances follow.
+
+**Output:** the minimum total fuel cost.
+
 ```cpp
+#include <algorithm>
+#include <iostream>
+#include <vector>
+using namespace std;
+
 long long minimumCostWithoutCapacityLimit(
     const vector<long long>& price,
     const vector<long long>& distance
@@ -174,13 +187,43 @@ long long minimumCostWithoutCapacityLimit(
 
     return cost;
 }
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int N;
+    cin >> N;
+
+    vector<long long> price(N), distance(N - 1);
+    for (long long& p : price) cin >> p;
+    for (long long& d : distance) cin >> d;
+
+    cout << minimumCostWithoutCapacityLimit(price, distance) << '\n';
+}
 ```
 
 Update `cheapest` **before** charging the outgoing road. For `N = 1`, the distance array is empty and the answer is zero.
 
-**Complexity:** $O(N)$ time and $O(1)$ auxiliary space, excluding the input arrays. This is a cost calculation; it does not mean we can physically buy fuel from an earlier city after leaving it.
+After processing road `i`, `cheapest` is the minimum price from city `0` through city `i`, and `cost` is the sum of the optimal contributions for all processed roads. This loop invariant directly matches the formula.
 
-## 5. Why a Finite Tank Changes the Answer
+Example input:
+
+```text
+5
+5 8 3 6 2
+4 3 5 2
+```
+
+Output:
+
+```text
+56
+```
+
+**Complexity:** $O(N)$ time and $O(1)$ auxiliary space for the function, excluding the input arrays. The complete program stores those arrays in $O(N)$ space. This is a cost calculation; it does not mean we can physically buy fuel from an earlier city after leaving it.
+
+## 5. Version 2: Why a Finite Tank Changes the Answer
 
 Consider:
 
@@ -260,9 +303,9 @@ Again, buy only the difference between this target and the fuel already present.
 
 Usually this fills the tank. Near the destination, it buys only enough to finish, since leftover fuel has no value.
 
-![Two decisions at an intermediate city i with 2 litres already in the tank. The first cheaper city j is 7 kilometres away via city k. With capacity 8, target 7 litres and buy 5. With capacity 6, target 6 litres and buy 4.](images/city-fuel-greedy-choices.png)
+For example, suppose we arrive at an intermediate city with `2` litres and the first cheaper pump is `7` kilometres away. With capacity `8`, target `7` litres and buy `5`. With capacity `6`, that cheaper pump is beyond one tank's range, so target `6` litres and buy `4`, assuming the route is feasible. The road distances, rather than the city indices, determine reachability.
 
-*These are local decisions at an intermediate city `i`, where `2` litres remain from earlier purchases. City `j` is the first cheaper pump; the road distances, rather than the city indices, determine whether it is reachable.*
+![Two local decisions at intermediate city i with 2 litres remaining. City k costs 8 per litre, so city j, at price 3, is the first cheaper pump after city i, at price 5. It is 7 kilometres away. With capacity 8, target 7 litres and buy 5; with capacity 6, target 6 litres and buy 4.](images/city-fuel-greedy-choices.png)
 
 ### After Buying
 
@@ -275,6 +318,8 @@ fuel -= distance[i]
 ```
 
 The next cheaper city determines the desired fuel level. We still process each intermediate city in route order.
+
+After the feasibility check, this target always covers the next road: both `C` and the distance to any later target city are at least the next road's length. Therefore, fuel never becomes negative after travelling that road.
 
 ## 7. Why This Greedy Rule Is Correct
 
@@ -560,7 +605,20 @@ Useful boundary checks:
 
 **Capacity gives useful consistency checks.** Increasing `C` cannot increase the optimal cost because every old purchasing plan remains feasible. On any feasible route, the unrestricted prefix-minimum cost is a lower bound, while buying each road's fuel at its starting city gives an upper bound.
 
-## 13. Practice Check
+## 13. Compare the Two Versions
+
+| Detail | Unlimited capacity | Capacity `C` |
+| --- | --- | --- |
+| Main decision | Charge each road at the cheapest price seen so far | Buy enough for the first reachable cheaper pump; otherwise fill useful capacity |
+| Information maintained | Running minimum price and total cost | Remaining fuel, prefix positions, and next-cheaper indices |
+| Can a past cheap price supply every later road? | Yes, by buying enough before leaving that pump | Only as far as the amount carried allows |
+| Impossible journey | Never under the stated route assumptions | Exactly when some road is longer than `C` |
+| Time | $O(N)$ | $O(N)$ |
+| Auxiliary space, excluding inputs | $O(1)$ | $O(N)$ |
+
+The attached board's sum of distance times prefix-minimum price solves the first version. The second version keeps the same idea of preferring cheaper purchases, but must also preserve tank feasibility at every city.
+
+## 14. Practice Check
 
 1. With unrestricted capacity, prices `[6, 4, 7, 2]`, and distances `[2, 3, 1]`, what is the minimum cost?
 2. For `C = 5`, prices `[1, 10, 7]`, and distances `[4, 4]`, why is the answer `35` rather than `8`?
