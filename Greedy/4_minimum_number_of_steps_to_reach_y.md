@@ -62,7 +62,7 @@ This takes only **5 steps**. Incrementing at `2` prepares the value `3`, which c
 
 The initial move `0 -> 1` must be counted. Doubling zero does not make progress.
 
-![Two forward paths to 12: doubling whenever possible takes 8 steps, while incrementing at 2 before doubling twice takes 5 steps.](images/minimum-steps-forward-counterexample.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/c7366599-5c39-4ce2-ac7e-d7ccddf0cd4a.png" alt="Two forward paths to 12: doubling whenever possible takes 8 steps, while incrementing at 2 before doubling twice takes 5 steps." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 ### Why Not Search All Positions?
 
@@ -124,7 +124,7 @@ v -> v / 2 -> v / 2 - a
 
 The first uses `2a + 1` steps; the second uses `a + 1`. Halving immediately never costs more, and the rest of the path can remain unchanged.
 
-![Exchange argument from 12 to 4: four decrements followed by halving take 5 steps; halving first followed by two decrements takes 3 steps to the same endpoint.](images/minimum-steps-halving-exchange.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/031243a9-544b-4261-b46d-b04a2d7515e5.png" alt="Exchange argument from 12 to 4: four decrements followed by halving take 5 steps; halving first followed by two decrements takes 3 steps to the same endpoint." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 What if the solution never halves? It uses `v` decrements to reach zero. Halving once and then decrementing to zero takes:
 
@@ -183,7 +183,7 @@ $$
 \boxed{\text{minimum steps}=(L-1)+\operatorname{popcount}(y).}
 $$
 
-![Aligned decimal and binary paths to 12: 0, 1, 2, 3, 6, 12 correspond to 0, 1, 10, 11, 110, 1100 in binary, using three doublings and two increments.](images/minimum-steps-binary-construction.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/67bf894a-755a-463a-b0d2-8c57242359f8.png" alt="Aligned decimal and binary paths to 12: 0, 1, 2, 3, 6, 12 correspond to 0, 1, 10, 11, 110, 1100 in binary, using three doublings and two increments." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 Equivalently, $L-1=\lfloor\log_2 y\rfloor$. Handle `y = 0` separately: its answer is `0`.
 
@@ -341,7 +341,7 @@ Forward:   0 -> 1 -> 3 -> 12
 
 The answer is **3**. Notice that `1 -> 3` is one `2v + 1` operation here. In Version 1, doubling and incrementing would cost two separate steps.
 
-![Version 2 forced predecessors: 12 goes backward through 3 and 1 to 0 in three steps; 5 requires predecessor 2, which is even but not divisible by 4 and therefore unreachable.](images/minimum-steps-forced-predecessors.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/0c212bdf-5c9f-46e2-b97e-fb9cdd21468b.png" alt="Version 2 forced predecessors: 12 goes backward through 3 and 1 to 0 in three steps; 5 requires predecessor 2, which is even but not divisible by 4 and therefore unreachable." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 For a reachable positive target with `L` bits and `p` set bits, the answer is:
 
@@ -536,7 +536,7 @@ The forward path is:
 
 The answer is **3**.
 
-![Version 3 reverse paths: from 8, halve to 4 and increment to the start 5; from 10, halve to 5, increment the odd value to 6, then halve to the start 3. Stop halving when the current value is at or below x.](images/minimum-steps-stop-at-start.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/781fde3f-3a66-4d6e-b04b-4c5a8cc5f8b1.png" alt="Version 3 reverse paths: from 8, halve to 4 and increment to the start 5; from 10, halve to 5, increment the odd value to 6, then halve to the start 3. Stop halving when the current value is at or below x." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 ### Example C: x = 10, y = 3
 

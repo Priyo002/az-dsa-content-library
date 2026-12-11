@@ -140,7 +140,7 @@ Distances:  [4, 3, 5, 2]
 
 Assume sufficient tank capacity.
 
-![Five cities with prices 5, 8, 3, 6, and 2 and road lengths 4, 3, 5, and 2 kilometres. Buying 7 litres at city 1 and 7 at city 3 pays prefix-minimum prices of 5, 5, 3, and 3 for the roads, for a total cost of 56.](images/city-fuel-prefix-minimum.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/493ea827-abef-4fe5-9ac7-55c854b6b236.png" alt="Five cities with prices 5, 8, 3, 6, and 2 and road lengths 4, 3, 5, and 2 kilometres. Buying 7 litres at city 1 and 7 at city 3 pays prefix-minimum prices of 5, 5, 3, and 3 for the roads, for a total cost of 56." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 | Road | Distance | Cheapest price available before departure | Contribution |
 | --- | --- | --- | --- |
@@ -249,7 +249,7 @@ $$
 
 All roads are individually reachable, yet the unrestricted answer is unattainable.
 
-![With capacity 5 litres, buy 5 at city 1 for price 1 per litre. After the first 4-kilometre road, arrive at city 2 with 1 litre and buy 3 more at price 10. Travel the final 4 kilometres and arrive empty. Total cost is 35.](images/city-fuel-capacity-counterexample.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/8bdca37e-ac93-4328-b46d-6cf38d253023.png" alt="With capacity 5 litres, buy 5 at city 1 for price 1 per litre. After the first 4-kilometre road, arrive at city 2 with 1 litre and buy 3 more at price 10. Travel the final 4 kilometres and arrive empty. Total cost is 35." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 > **Interview Insight:** Before using a prefix minimum, check whether an earlier purchase can actually be carried to where it is needed. Capacity couples the decisions for different roads; they can no longer be optimized independently.
 
@@ -305,7 +305,7 @@ Usually this fills the tank. Near the destination, it buys only enough to finish
 
 For example, suppose we arrive at an intermediate city with `2` litres and the first cheaper pump is `7` kilometres away. With capacity `8`, target `7` litres and buy `5`. With capacity `6`, that cheaper pump is beyond one tank's range, so target `6` litres and buy `4`, assuming the route is feasible. The road distances, rather than the city indices, determine reachability.
 
-![Two local decisions at intermediate city i with 2 litres remaining. City k costs 8 per litre, so city j, at price 3, is the first cheaper pump after city i, at price 5. It is 7 kilometres away. With capacity 8, target 7 litres and buy 5; with capacity 6, target 6 litres and buy 4.](images/city-fuel-greedy-choices.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/c1ffd7b1-a832-400e-9e19-d2d64f8b1338.png" alt="Two local decisions at intermediate city i with 2 litres remaining. City k costs 8 per litre, so city j, at price 3, is the first cheaper pump after city i, at price 5. It is 7 kilometres away. With capacity 8, target 7 litres and buy 5; with capacity 6, target 6 litres and buy 4." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 ### After Buying
 
@@ -419,7 +419,7 @@ Positions:  [0, 4, 7, 12, 14]
 
 The first cheaper purchasing city after cities `1` and `2` is city `3`. There is no cheaper purchasing city after cities `3` and `4`; city `5` is the destination.
 
-![Capacity-6 walkthrough across five cities. Arrival fuel is 0, 2, 0, 1, and 0 litres. Purchases are 6, 1, 6, 1, and 0 litres, costing 30, 8, 18, 6, and 0. Departure fuel is 6, 3, 6, and 2 litres, and the total cost is 62.](images/city-fuel-limited-walkthrough.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/2e508e60-dbde-4668-a22a-7db5793026ad.png" alt="Capacity-6 walkthrough across five cities. Arrival fuel is 0, 2, 0, 1, and 0 litres. Purchases are 6, 1, 6, 1, and 0 litres, costing 30, 8, 18, 6, and 0. Departure fuel is 6, 3, 6, and 2 litres, and the total cost is 62." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 | City | Arrival fuel | Reason for target | Target fuel | Buy | Purchase cost | Fuel after next road |
 | --- | --- | --- | --- | --- | --- | --- |

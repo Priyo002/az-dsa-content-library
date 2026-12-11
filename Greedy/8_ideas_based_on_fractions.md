@@ -1,6 +1,6 @@
 <VIDEO_WIDGET>
 
-<VIDEO_ID></VIDEO_ID>
+<VIDEO_ID>652</VIDEO_ID>
 
 </VIDEO_WIDGET>
 
@@ -81,7 +81,7 @@ The resulting denominator is positive, and the numerator carries the sign.
 
 Reduction alone is insufficient if the sign can remain in either component. Without sign normalization, `(-3, 4)` and `(3, -4)` would be different keys for the same value.
 
-![Fractions 2/3, 4/6, and 10/15 reduce by their respective GCDs to the same key (2, 3). For 6/-8, reduction gives (3, -4), then flipping both signs gives the canonical key (-3, 4) with a positive denominator.](images/fractions-canonical-keys.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/6ac02c9d-dcad-4957-abed-d06e9c7251ca.png" alt="Fractions 2/3, 4/6, and 10/15 reduce by their respective GCDs to the same key (2, 3). For 6/-8, reduction gives (3, -4), then flipping both signs gives the canonical key (-3, 4) with a positive denominator." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 ### Why Is the Representation Unique?
 
@@ -203,7 +203,7 @@ Index `0` contributes nothing. For the remaining indices:
 
 The valid pairs are `(1, 2)`, `(1, 4)`, and `(2, 4)`.
 
-![Scanning A = [7, 2, 4, 9, 8] skips index zero. Positive indices produce keys (2, 1), (2, 1), (3, 1), and (2, 1), with 0, 1, 0, and 2 earlier matches. Counting before inserting yields a total of three valid pairs.](images/fractions-count-earlier-matches.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/46c5e2e9-80c1-4af6-8ccb-c7a2ea7746f2.png" alt="Scanning A = [7, 2, 4, 9, 8] skips index zero. Positive indices produce keys (2, 1), (2, 1), (3, 1), and (2, 1), with 0, 1, 0, and 2 earlier matches. Counting before inserting yields a total of three valid pairs." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 For example, pair `(2, 4)` satisfies:
 
@@ -404,7 +404,7 @@ The anchor and slope together identify the line. A vertical direction through th
 
 Consequently, the slope-frequency map must be **new for every anchor**. A single global slope map would mix parallel lines at different positions.
 
-![The parallel lines y = x and y = x + 5 have the same slope but contain different points. Fixing anchor (0, 0) groups (2, 2) and (4, 4) under slope key (1, 1), giving three points including the anchor; points (0, 5) and (2, 7) lie on the other line.](images/fractions-anchor-parallel-lines.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/58742f76-1616-4f7b-bc0e-ec1c65e11cb7.png" alt="The parallel lines y = x and y = x + 5 have the same slope but contain different points. Fixing anchor (0, 0) groups (2, 2) and (4, 4) under slope key (1, 1), giving three points including the anchor; points (0, 5) and (2, 7) lie on the other line." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 ### Points on Opposite Sides Must Share a Key
 
@@ -520,7 +520,7 @@ The best line through this anchor is `y = x`, containing `2 + 3 = 5` input point
 
 The duplicate is included in both candidate counts because it lies on both candidate lines. We take a maximum; we do not add counts from different lines.
 
-![Two occurrences at anchor (0, 0) contribute same = 2. Points (-1, -1), (1, 1), and (2, 2) share slope key (1, 1), while (0, 2) has vertical key (1, 0). The diagonal contains 2 + 3 = 5 input points and the vertical contains 2 + 1 = 3.](images/fractions-duplicates-and-slopes.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/9d95e628-e20b-43c0-a9b3-dc813f5a3f06.png" alt="Two occurrences at anchor (0, 0) contribute same = 2. Points (-1, -1), (1, 1), and (2, 2) share slope key (1, 1), while (0, 2) has vertical key (1, 0). The diagonal contains 2 + 3 = 5 input points and the vertical contains 2 + 1 = 3." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 ## 11. C++ Implementation: Maximum Collinear Points
 

@@ -1,6 +1,6 @@
 <VIDEO_WIDGET>
 
-<VIDEO_ID></VIDEO_ID>
+<VIDEO_ID>458</VIDEO_ID>
 
 </VIDEO_WIDGET>
 
@@ -16,7 +16,7 @@ Suppose we place **four pigeons into three holes**. At least one hole must conta
 
 Why? If every hole contained at most one pigeon, the three holes could accommodate at most three pigeons. The fourth pigeon forces a repetition.
 
-![Four numbered objects occupy three categories. Category 1 contains objects 1 and 4, illustrating the forced repetition when there are more objects than categories.](images/pigeonhole-objects-and-categories.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/5457bd88-9e7c-454b-b6f9-a4c3bf87a181.png" alt="Four numbered objects occupy three categories. Category 1 contains objects 1 and 4, illustrating the forced repetition when there are more objects than categories." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 More generally:
 
@@ -286,7 +286,7 @@ So our search becomes:
 
 > Find two different prefix positions with the same remainder modulo `N`.
 
-![For A = [2, 3, 1, 2, 1, 3] modulo 6, P[0] = 2 and P[3] = 8 both have remainder 2. Subtracting the first prefix from the second leaves zero-based interval [1, 3], containing 3, 1, and 2 with sum 6.](images/pigeonhole-prefix-difference.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/043b0a8f-c93a-4815-bfd2-b94a6e724999.png" alt="For A = [2, 3, 1, 2, 1, 3] modulo 6, P[0] = 2 and P[3] = 8 both have remainder 2. Subtracting the first prefix from the second leaves zero-based interval [1, 3], containing 3, 1, and 2 with sum 6." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 ## 7. Why an Answer Must Exist
 
@@ -335,7 +335,7 @@ For example, for `A = [1, 1, 1]`, the nonempty prefix remainders modulo `3` are:
 
 They are all different. The final remainder `0` matches the **empty prefix**, revealing the whole array as a valid subarray.
 
-![For A = [1, 1, 1] modulo 3, prefix positions -1, 0, 1, and 2 have sums 0, 1, 2, and 3 and remainders 0, 1, 2, and 0. The empty prefix at -1 matches the final prefix at 2, producing the whole array [0, 2].](images/pigeonhole-empty-prefix.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/a97f0040-ef55-4a9f-828f-7370cd0bb931.png" alt="For A = [1, 1, 1] modulo 3, prefix positions -1, 0, 1, and 2 have sums 0, 1, 2, and 3 and remainders 0, 1, 2, and 0. The empty prefix at -1 matches the final prefix at 2, producing the whole array [0, 2]." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 An equivalent proof is: either a nonempty prefix has remainder zero, or all `N` nonempty prefixes occupy only the `N - 1` nonzero remainder categories, forcing a repetition. Including the empty prefix combines both cases into one rule.
 
@@ -609,7 +609,7 @@ $$
 
 The online update computes the same quantity incrementally: a group of size `c` contributes `0 + 1 + ... + (c - 1)`.
 
-![The seven prefix positions for A = [2, 3, 1, 2, 1, 3] are grouped by remainder modulo 6. Remainder 0 contains positions -1, 2, and 5, giving three pairs; remainder 2 contains positions 0 and 3, giving one pair. Remainders 3 and 5 contain one position each, and the other groups are empty. The four pairs correspond to four valid subarrays.](images/pigeonhole-remainder-groups.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/df1632c0-b1ee-483c-8a89-05bdb85e0031.png" alt="The seven prefix positions for A = [2, 3, 1, 2, 1, 3] are grouped by remainder modulo 6. Remainder 0 contains positions -1, 2, and 5, giving three pairs; remainder 2 contains positions 0 and 3, giving one pair. Remainders 3 and 5 contain one position each, and the other groups are empty. The four pairs correspond to four valid subarrays." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 > **CP Insight: The Answer Needs 64 Bits.** If every value is divisible by `N`, every subarray is valid. The count is $N(N+1)/2$, which equals `5,000,050,000` for `N = 100000` and exceeds a 32-bit signed integer. Use `long long`, and write `1LL * n * (n + 1) / 2` when evaluating that formula.
 

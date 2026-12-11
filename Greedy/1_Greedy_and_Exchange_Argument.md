@@ -26,7 +26,7 @@ Suppose we want to make an amount of `6` using the fewest coins, with unlimited 
 
 The local choice looked attractive, yet it prevented the best answer.
 
-![For amount 6 with coins 1, 3, and 4, largest-first uses three coins: 4 + 1 + 1. The optimal choice uses two: 3 + 3.](images/greedy-coin-counterexample.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/e37e9b98-12ca-4cf0-b192-f8c41c7e89d9.png" alt="For amount 6 with coins 1, 3, and 4, largest-first uses three coins: 4 + 1 + 1. The optimal choice uses two: 3 + 3." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 **Our goal is to derive a rule and prove that following it preserves an optimal solution.** Sorting and heaps may implement that rule efficiently, but the data structure is not the proof.
 
@@ -138,7 +138,7 @@ $$
 
 Pairing smaller with smaller and larger with larger is at least as good for maximization. Crossing those pairings is at least as good for minimization.
 
-![Same-order and crossed pairings of two sorted pairs. Their dot-product difference is (a_j − a_i)(b_j − b_i), which is nonnegative.](images/dot-product-pair-exchange.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/38bb599f-c6b8-4ce4-a0a1-202456d2437a.png" alt="Same-order and crossed pairings of two sorted pairs. Their dot-product difference is (a_j − a_i)(b_j − b_i), which is nonnegative." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 Notice that we used the signs of the **differences**, not the signs of the original values. The proof remains valid when the arrays contain negative numbers.
 
@@ -204,7 +204,7 @@ $$
 
 We do not need separate logic for negative values. The same sorting rule handles all signs.
 
-![Pairing A = [-2, 1, 3] with B = [-1, 2, 4] gives the maximum 16; pairing it with B = [4, 2, -1] gives the minimum −9.](images/dot-product-negative-values.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/c3ffe3f2-4a0c-467f-b38a-c421bb1bb27c.png" alt="Pairing A = [-2, 1, 3] with B = [-1, 2, 4] gives the maximum 16; pairing it with B = [4, 2, -1] gives the minimum −9." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 ## 6. C++ Implementation: Dot Products
 
@@ -345,7 +345,7 @@ $$
 
 The better order is `2 -> 1`. A negative optimal score is valid because solving every problem is mandatory.
 
-![Proportional timelines for the two problem orders. Order 1 then 2 finishes at times 5 and 8 for score −200; order 2 then 1 finishes at times 3 and 8 for score −10.](images/contest-order-timelines.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/49725e75-d05d-4198-af72-c525f9c27cc3.png" alt="Proportional timelines for the two problem orders. Order 1 then 2 finishes at times 5 and 8 for score −200; order 2 then 1 finishes at times 3 and 8 for score −10." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 ## 8. Remove the Part That Does Not Depend on the Order
 
@@ -416,7 +416,7 @@ Problems before the pair are unchanged. Problems after the pair still start afte
 
 Only the two displayed contributions need to be compared.
 
-![Swapping adjacent tasks i and j keeps the pair's start t and end t + T_i + T_j fixed. Earlier tasks and later completion times are unchanged; the score difference is D_i T_j − D_j T_i.](images/adjacent-task-exchange.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/cec56365-04e9-4123-ad1f-9fad63427e4c.png" alt="Swapping adjacent tasks i and j keeps the pair's start t and end t + T_i + T_j fixed. Earlier tasks and later completion times are unchanged; the score difference is D_i T_j − D_j T_i." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 If we swap two non-adjacent problems with different durations, the completion times of problems between them may change. Ignoring those contributions would make the proof incomplete.
 

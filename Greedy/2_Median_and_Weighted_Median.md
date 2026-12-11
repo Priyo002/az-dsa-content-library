@@ -83,7 +83,7 @@ $$
 F(p+\delta)-F(p)=(L-R)\delta.
 $$
 
-![Moving the meeting point right within the gap between 1 and 3 increases one distance by delta and decreases two distances by delta, so the total cost decreases by delta.](images/median-moving-right.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/c0701e25-238d-4e33-84f8-375300dd4f59.png" alt="Moving the meeting point right within the gap between 1 and 3 increases one distance by delta and decreases two distances by delta, so the total cost decreases by delta." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 This gives three possibilities:
 
@@ -159,7 +159,7 @@ p = 7: 6 + 4 + 0 + 2 = 12
 
 If integer output is required, any integer in this interval works. We can simply choose one of the two middle coordinates; averaging them is unnecessary.
 
-![For [1, 3, 7], the unique median 3 gives total distance 6. For [1, 3, 7, 9], every meeting point in the closed interval [3, 7] gives total distance 12.](images/median-odd-even.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/5016845e-23c3-491d-bc30-5c1b10cf26a1.png" alt="For [1, 3, 7], the unique median 3 gives total distance 6. For [1, 3, 7, 9], every meeting point in the closed interval [3, 7] gives total distance 12." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 ## 5. Another Proof: Pair the Extremes
 
@@ -184,7 +184,7 @@ Each pair has the smallest possible contribution whenever `p` lies between its e
 
 This proves the same median rule directly, without reasoning about movement.
 
-![Pairing 1 with 9 gives a distance lower bound of 8, and pairing 3 with 7 gives a lower bound of 4. Both bounds are attained throughout their shared interval [3, 7], for a minimum total of 12.](images/median-pair-extremes.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/f76b3b6f-8c72-4f96-a634-b40fcb82082e.png" alt="Pairing 1 with 9 gives a distance lower bound of 8, and pairing 3 with 7 gives a lower bound of 4. Both bounds are attained throughout their shared interval [3, 7], for a minimum total of 12." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 > **Interview Insight:** The movement proof explains how to discover the answer. The paired-extremes proof gives a short way to justify it once discovered.
 
@@ -351,7 +351,7 @@ Conceptual expanded list: [1, 3, 7, 7, 7]
 
 The median is `7`, which gives the weighted answer.
 
-![Coordinates [1, 3, 7] with weights [1, 1, 3] conceptually expand to [1, 3, 7, 7, 7]. The middle entry is 7; its weighted cost is 10, compared with 14 at the ordinary median 3.](images/weighted-median-repeated-points.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/bbb03777-30be-4e26-a5af-86cd9a0b2819.png" alt="Coordinates [1, 3, 7] with weights [1, 1, 3] conceptually expand to [1, 3, 7, 7, 7]. The middle entry is 7; its weighted cost is 10, compared with 14 at the ordinary median 3." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 This interpretation is useful for understanding the rule, but we should **not build the expanded list**. Its length is `W`, which may be much larger than `n`.
 
@@ -397,7 +397,7 @@ Here `W = 9`, so the target rank is `5`.
 
 The weighted median is `5`.
 
-![Weights [3, 1, 2, 3] at coordinates [1, 3, 5, 9] produce prefix sums [3, 4, 6, 9]. Total weight 9 gives target rank 5, which belongs to coordinate 5, the first coordinate whose prefix reaches that rank.](images/weighted-median-prefix-rank.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/1dc5b600-4ff5-45cd-947b-b10fb6245c15.png" alt="Weights [3, 1, 2, 3] at coordinates [1, 3, 5, 9] produce prefix sums [3, 4, 6, 9]. Total weight 9 gives target rank 5, which belongs to coordinate 5, the first coordinate whose prefix reaches that rank." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 Its cost is:
 

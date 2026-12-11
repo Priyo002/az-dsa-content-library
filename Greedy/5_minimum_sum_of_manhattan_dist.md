@@ -71,7 +71,7 @@ moves are necessary. This bound is achievable: move along the row direction unti
 
 This shortest-path length is the **Manhattan distance**:
 
-![A path from row 1, column 1 to row 4, column 5 uses three downward moves and four rightward moves, for a Manhattan distance of seven.](images/manhattan-axis-independence.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/6eb9545d-3839-4d1c-a32c-5c6873ef8191.png" alt="A path from row 1, column 1 to row 4, column 5 uses three downward moves and four rightward moves, for a Manhattan distance of seven." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 $$
 d\bigl((x,y),(x_i,y_i)\bigr)=|x-x_i|+|y-y_i|.
@@ -201,7 +201,7 @@ $$
 
 The graph has a flat minimum. The optimal **integer** coordinates are `3`, `4`, and `5`.
 
-![The cost for coordinates 2, 3, 5 has a unique minimum of 3 at t = 3. For coordinates 1, 3, 5, 8, the cost is flat at 9 throughout the interval from 3 to 5.](images/manhattan-median-cost-curves.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/415e12b5-5bf2-454c-b379-7fc859485411.png" alt="The cost for coordinates 2, 3, 5 has a unique minimum of 3 at t = 3. For coordinates 1, 3, 5, 8, the cost is flat at 9 throughout the interval from 3 to 5." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 > **Interview Insight:** For an even number of values, averaging the middle two values produces one real-valued minimizer. The optimization result is stronger: **every coordinate between the middle two values is optimal**. That interval is essential when the question asks for the number of solutions.
 
@@ -370,7 +370,7 @@ $$
 
 Every one of those 15 cells gives total cost `22`. For instance, `(6, 4)` is optimal even though no piece starts there.
 
-![On the 9 by 9 board, the optimal meeting cells occupy rows 5 through 7 and columns 3 through 7. The teal rectangle contains 15 cells, each with total cost 22; A, B, C, and D mark the four starting pieces.](images/manhattan-optimal-rectangle.png)
+<img src="https://d3pdqc0wehtytt.cloudfront.net/media/9651/56b4e1ee-78ec-47b5-b6bf-989e6400c4eb.png" alt="On the 9 by 9 board, the optimal meeting cells occupy rows 5 through 7 and columns 3 through 7. The teal rectangle contains 15 cells, each with total cost 22; A, B, C, and D mark the four starting pieces." style="max-width: 100%; height: auto;" identifier="az-img-upload">
 
 ### Example C: Even K Can Still Give a Unique Answer
 
