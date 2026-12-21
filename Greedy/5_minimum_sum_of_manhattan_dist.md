@@ -1,6 +1,6 @@
 <VIDEO_WIDGET>
 
-<VIDEO_ID></VIDEO_ID>
+<VIDEO_ID>3828</VIDEO_ID>
 
 </VIDEO_WIDGET>
 
@@ -8,7 +8,7 @@
 
 # Minimum Sum of Manhattan Distance
 
-> *Several pieces are scattered across a board. Where should they meet so that the total number of moves is as small as possible? The board appears to make this a two-dimensional problem, but horizontal and vertical movement can be optimized independently. The median gives us one best meeting point, and the full median intervals tell us how many best meeting points exist.*
+> _Several pieces are scattered across a board. Where should they meet so that the total number of moves is as small as possible? The board appears to make this a two-dimensional problem, but horizontal and vertical movement can be optimized independently. The median gives us one best meeting point, and the full median intervals tell us how many best meeting points exist._
 
 ## 1. Problem Statement
 
@@ -141,11 +141,11 @@ $$
 H(t+\delta)-H(t)=(L-R)\delta.
 $$
 
-| Balance | Effect of moving right |
-| --- | --- |
-| `L < R` | The cost decreases. |
+| Balance | Effect of moving right                              |
+| ------- | --------------------------------------------------- |
+| `L < R` | The cost decreases.                                 |
 | `L = R` | The cost stays unchanged until the next coordinate. |
-| `L > R` | The cost increases. |
+| `L > R` | The cost increases.                                 |
 
 As we move from left to right, the balance shifts only toward having more coordinates behind us. The graph is **convex and piecewise linear**: its slope never decreases.
 
@@ -354,13 +354,13 @@ ys = [1, 3, 7, 9]    -> optimal y interval: [3, 7]
 
 Choose `(5, 3)`:
 
-| Piece | Row distance | Column distance | Total moves |
-| --- | --- | --- | --- |
-| `(1, 1)` | 4 | 2 | 6 |
-| `(5, 3)` | 0 | 0 | 0 |
-| `(7, 7)` | 2 | 4 | 6 |
-| `(9, 9)` | 4 | 6 | 10 |
-| **Total** | **10** | **12** | **22** |
+| Piece     | Row distance | Column distance | Total moves |
+| --------- | ------------ | --------------- | ----------- |
+| `(1, 1)`  | 4            | 2               | 6           |
+| `(5, 3)`  | 0            | 0               | 0           |
+| `(7, 7)`  | 2            | 4               | 6           |
+| `(9, 9)`  | 4            | 6               | 10          |
+| **Total** | **10**       | **12**          | **22**      |
 
 The optimal rows are `5, 6, 7`, and the optimal columns are `3, 4, 5, 6, 7`. Therefore:
 
@@ -500,29 +500,29 @@ Both fit in signed 64-bit `long long`. The factors in the multiplication are alr
 
 ## 10. Common Mistakes and Edge Cases
 
-| Mistake | Correction |
-| --- | --- |
-| Taking the mean of each coordinate list | Absolute distance is minimized by medians. The mean is associated with squared distance. |
-| Taking the midpoint of the extreme coordinates | Interior pieces also contribute to the sum. Use the middle ranks of all coordinates. |
-| Checking only cells that already contain a piece | An optimal cell need not be an input point. |
+| Mistake                                                               | Correction                                                                                                   |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Taking the mean of each coordinate list                               | Absolute distance is minimized by medians. The mean is associated with squared distance.                     |
+| Taking the midpoint of the extreme coordinates                        | Interior pieces also contribute to the sum. Use the middle ranks of all coordinates.                         |
+| Checking only cells that already contain a piece                      | An optimal cell need not be an input point.                                                                  |
 | Sorting point pairs and reading both coordinates from the middle pair | That finds a middle row coordinate, but generally not a middle column coordinate. Sort each axis separately. |
-| Using only the average of the two middle values | It gives at most one candidate and loses the full interval needed for counting. |
-| Forgetting `+1` in interval lengths | Count integer coordinates inclusively. |
-| Assuming even `K` always means multiple solutions | Equal middle values can collapse one or both intervals. |
-| Removing duplicate coordinates | Each piece contributes separately; duplicates affect the median ranks and cost. |
-| Using 32-bit integers for the sum or product | Both can overflow even when individual coordinates fit. |
-| Counting shortest paths as different solutions | This lesson counts distinct optimal meeting cells only. |
+| Using only the average of the two middle values                       | It gives at most one candidate and loses the full interval needed for counting.                              |
+| Forgetting `+1` in interval lengths                                   | Count integer coordinates inclusively.                                                                       |
+| Assuming even `K` always means multiple solutions                     | Equal middle values can collapse one or both intervals.                                                      |
+| Removing duplicate coordinates                                        | Each piece contributes separately; duplicates affect the median ranks and cost.                              |
+| Using 32-bit integers for the sum or product                          | Both can overflow even when individual coordinates fit.                                                      |
+| Counting shortest paths as different solutions                        | This lesson counts distinct optimal meeting cells only.                                                      |
 
 Useful checks:
 
-| Case | Expected behavior |
-| --- | --- |
-| One piece | Its initial cell is the unique optimum; cost is zero. |
-| All pieces at one cell | That cell is the unique optimum; cost is zero. |
-| Odd number of pieces | Both median intervals collapse; there is exactly one optimal cell. |
-| Exactly two pieces | Every cell in the axis-aligned rectangle between them is optimal; the minimum total moves equals their Manhattan distance. |
-| All pieces in one row | The optimal rectangle has only one row; optimize the column coordinate. |
-| Very large board with few pieces | Runtime depends on `K`, not on the board area. |
+| Case                             | Expected behavior                                                                                                          |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| One piece                        | Its initial cell is the unique optimum; cost is zero.                                                                      |
+| All pieces at one cell           | That cell is the unique optimum; cost is zero.                                                                             |
+| Odd number of pieces             | Both median intervals collapse; there is exactly one optimal cell.                                                         |
+| Exactly two pieces               | Every cell in the axis-aligned rectangle between them is optimal; the minimum total moves equals their Manhattan distance. |
+| All pieces in one row            | The optimal rectangle has only one row; optimize the column coordinate.                                                    |
+| Very large board with few pieces | Runtime depends on `K`, not on the board area.                                                                             |
 
 ## 11. Interview and Competitive Programming Insights
 
